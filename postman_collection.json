@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Payout Management System",
+    "description": "API collection for the User Payout Management System — affiliate sales, advance payouts, reconciliation, withdrawals, and recovery.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "user_id",
+      "value": "REPLACE_WITH_USER_ID"
+    },
+    {
+      "key": "brand_id",
+      "value": "REPLACE_WITH_BRAND_ID"
+    },
+    {
+      "key": "sale_id",
+      "value": "REPLACE_WITH_SALE_ID"
+    },
+    {
+      "key": "transaction_id",
+      "value": "REPLACE_WITH_TRANSACTION_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users"
+          }
+        },
+        {
+          "name": "Get User Balance",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}/balance"
+          }
+        },
+        {
+          "name": "Get User Transactions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/users/{{user_id}}/transactions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "Create Sale",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sales",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"brand_id\": \"{{brand_id}}\",\n  \"earning\": 1000\n}"
+            }
+          }
+        },
+        {
+          "name": "List Sales (All)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/sales"
+          }
+        },
+        {
+          "name": "List Sales (By User)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/sales?userId={{user_id}}"
+          }
+        },
+        {
+          "name": "Reconcile Sale (Approve)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sales/{{sale_id}}/reconcile",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reconcile Sale (Reject)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/sales/{{sale_id}}/reconcile",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payouts",
+      "item": [
+        {
+          "name": "Run Advance Payout Job",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/payouts/advance/run"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Withdrawals",
+      "item": [
+        {
+          "name": "Request Withdrawal",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/withdrawals",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Idempotency-Key", "value": "unique-key-123" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{user_id}}\",\n  \"amount\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "Mark Withdrawal Failed",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/withdrawals/{{transaction_id}}/fail",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"failed\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health"
+          }
+        }
+      ]
+    }
+  ]
+}
